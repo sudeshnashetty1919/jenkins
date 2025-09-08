@@ -3,6 +3,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.testng.annotations.Test;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 public class Launch {
 
@@ -12,21 +13,19 @@ public class Launch {
     }
 
     @Test
-    public void launchGoogleAndGetTitle() {
-        // Setup ChromeDriver automatically
-        WebDriverManager.chromedriver().setup();
-        WebDriver driver = new ChromeDriver();
+     public void launchGoogleAndGetTitle() {
+         WebDriverManager.chromedriver().setup();
+         ChromeOptions options = new ChromeOptions();
+         options.addArguments("--headless"); // headless mode
+         WebDriver driver = new ChromeDriver(options);
 
-        // Open Google
-        driver.get("https://www.google.com");
+         driver.get("https://www.google.com");
+         System.out.println("Test ran successfully, Page title is: " + driver.getTitle());
+         driver.quit();
+     }
 
-        // Print page title
-        System.out.println("Test ran successfully, Page title is: " + driver.getTitle());
-
-        // Close browser
-        driver.quit();
-    }
 }
+
 
 
 

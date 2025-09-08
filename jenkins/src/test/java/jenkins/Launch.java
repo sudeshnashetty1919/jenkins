@@ -13,18 +13,21 @@ public class Launch {
     }
 
     @Test
-     public void launchGoogleAndGetTitle() {
-         WebDriverManager.chromedriver().setup();
-         ChromeOptions options = new ChromeOptions();
-         options.addArguments("--headless"); // headless mode
-         WebDriver driver = new ChromeDriver(options);
+public void launchGoogleAndGetTitle() {
+    WebDriverManager.chromedriver().setup();
+    ChromeOptions options = new ChromeOptions();
+    options.addArguments("--headless"); // headless mode
+    options.addArguments("--no-sandbox"); // needed for some CI servers
+    options.addArguments("--disable-dev-shm-usage"); // prevent memory issues
+    WebDriver driver = new ChromeDriver(options);
 
-         driver.get("https://www.google.com");
-         System.out.println("Test ran successfully, Page title is: " + driver.getTitle());
-         driver.quit();
-     }
+    driver.get("https://www.google.com");
+    System.out.println("Test ran successfully, Page title is: " + driver.getTitle());
+    driver.quit();
+}
 
 }
+
 
 
 

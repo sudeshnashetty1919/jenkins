@@ -6,6 +6,11 @@ import org.testng.annotations.Test;
 
 public class Launch {
 
+     @Test
+    public void demo() {
+        System.out.println("TestNG is running inside Jenkins!");
+    }
+
     @Test
     public void launchGoogleAndGetTitle() {
         // Setup ChromeDriver automatically
@@ -22,5 +27,6 @@ public class Launch {
         driver.quit();
     }
 }
+
 
 

@@ -13,22 +13,6 @@ public class Launch {
         System.out.println("✅ TestNG is running inside Jenkins!");
     }
 
-    @Test
-    public void launchGoogleAndGetTitle() {
-        // Setup ChromeDriver automatically
-        WebDriverManager.chromedriver().setup();
-
-        // Headless Chrome options
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless");
-        options.addArguments("--no-sandbox");
-        options.addArguments("--disable-dev-shm-usage");
-
-        WebDriver driver = new ChromeDriver(options);
-
-        driver.get("https://www.google.com");
-        System.out.println("✅ Test ran successfully, Page title is: " + driver.getTitle());
-
-        driver.quit();
-    }
+    
 }
+

@@ -45,9 +45,7 @@
             <artifactId>maven-surefire-plugin</artifactId>
             <version>3.2.5</version>
             <configuration>
-                <includes>
-                    <include>**/Launch.java</include>
-                </includes>
+                
                 <redirectTestOutputToFile>false</redirectTestOutputToFile>
             </configuration>
         </plugin>
@@ -56,6 +54,7 @@
 
 
 </project>
+
 
 
 

@@ -1,34 +1,34 @@
 package jenkins;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.testng.annotations.Test;
-import org.openqa.selenium.chrome.ChromeOptions;
 
 public class Launch {
 
-     @Test
+    @Test
     public void demo() {
-        System.out.println("TestNG is running inside Jenkins!");
+        System.out.println("✅ TestNG is running inside Jenkins!");
     }
 
     @Test
-public void launchGoogleAndGetTitle() {
-    WebDriverManager.chromedriver().setup();
-    ChromeOptions options = new ChromeOptions();
-    options.addArguments("--headless"); // headless mode
-    options.addArguments("--no-sandbox"); // needed for some CI servers
-    options.addArguments("--disable-dev-shm-usage"); // prevent memory issues
-    WebDriver driver = new ChromeDriver(options);
+    public void launchGoogleAndGetTitle() {
+        // Setup ChromeDriver automatically
+        WebDriverManager.chromedriver().setup();
 
-    driver.get("https://www.google.com");
-    System.out.println("Test ran successfully, Page title is: " + driver.getTitle());
-    driver.quit();
+        // Headless Chrome options
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+
+        WebDriver driver = new ChromeDriver(options);
+
+        driver.get("https://www.google.com");
+        System.out.println("✅ Test ran successfully, Page title is: " + driver.getTitle());
+
+        driver.quit();
+    }
 }
-
-}
-
-
-
-
-

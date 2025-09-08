@@ -6,7 +6,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.testng.annotations.Test;
 
-public class Launch {
+public class LaunchTest {
 
     @Test
     public void demo() {
@@ -28,5 +28,6 @@ public void launchGoogleAndGetTitle() {
 
     
 }
+
 
 

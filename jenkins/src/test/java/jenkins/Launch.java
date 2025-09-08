@@ -16,10 +16,11 @@ public class Launch {
         driver.get("https://www.google.com");
 
         // Print page title
-        System.out.println("Page title is: " + driver.getTitle());
+        System.out.println("Test ran successfully, Page title is: " + driver.getTitle());
 
         // Close browser
         driver.quit();
     }
 }
+
 
